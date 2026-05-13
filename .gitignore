@@ -1,0 +1,7 @@
+.sessions/
+debug-*.png
+debug-*.html
+grok-*.png
+grok-*.html
+timeout-error.png
+timeout-error.html

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Provider Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1 class="gradient-text">Image Provider Console</h1>
+            <p>Use Grok with exported cookies, or connect Flow through an isolated local Google sign-in.</p>
+        </header>
+
+        <main class="workspace">
+            <section class="panel settings-panel">
+                <div class="panel-header">
+                    <i data-lucide="settings" class="icon"></i>
+                    <h2>Connection Settings</h2>
+                </div>
+
+                <form id="settings-form">
+                    <div class="input-group">
+                        <label for="provider">Provider</label>
+                        <select id="provider" class="app-select">
+                            <option value="grok">Grok</option>
+                            <option value="flow">Google Flow</option>
+                        </select>
+                    </div>
+
+                    <div id="grok-auth-section" class="auth-section">
+                        <p class="helper-text">Paste exported Grok/X session cookies from your browser. They stay in memory only.</p>
+                        <div class="input-group">
+                            <label for="json_cookies">Session Cookies (JSON) <span class="required">*</span></label>
+                            <textarea id="json_cookies" rows="7"
+                                placeholder="Paste your exported Grok/X cookie array here..."></textarea>
+                        </div>
+                    </div>
+
+                    <div id="flow-auth-section" class="auth-section hidden">
+                        <p class="helper-text">Connect Flow once in Chrome, save the session, then generate headlessly until Google expires that session.</p>
+                        <div class="connection-card">
+                            <div class="connection-topline">
+                                <span id="flow-connection-badge" class="connection-badge disconnected">Not Connected</span>
+                                <span id="flow-browser-badge" class="connection-detail hidden">Chrome Closed</span>
+                            </div>
+                            <p id="flow-session-detail" class="connection-copy">No saved Flow session yet.</p>
+                            <p id="flow-project-detail" class="connection-subcopy hidden"></p>
+                        </div>
+                        <div class="button-row">
+                            <button id="flow-connect-btn" type="button" class="secondary-btn">Open Flow Sign-In</button>
+                            <button id="flow-status-btn" type="button" class="secondary-btn">Check Status</button>
+                            <button id="flow-save-btn" type="button" class="secondary-btn">Save Session</button>
+                            <button id="flow-clear-btn" type="button" class="secondary-btn">Clear Session</button>
+                        </div>
+                        <div id="flow-status-message" class="status-message hidden"></div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel generation-panel">
+                <div class="panel-header">
+                    <i data-lucide="sparkles" class="icon"></i>
+                    <h2>Generation</h2>
+                </div>
+
+                <p id="provider-note" class="helper-text">Grok generation is wired end-to-end. Flow now uses a local saved Google session and returns a screenshot of the generated asset.</p>
+
+                <div class="input-group">
+                    <label for="prompt">Prompt <span class="required">*</span></label>
+                    <textarea id="prompt" rows="3" placeholder="A futuristic city skyline reflected in rain-soaked streets..."
+                        required></textarea>
+                </div>
+
+                <div id="grok-aspect-group" class="input-group">
+                    <label for="grok-aspect-ratio">Aspect Ratio</label>
+                    <select id="grok-aspect-ratio" class="app-select">
+                        <option value="2:3">2:3 (Portrait)</option>
+                        <option value="3:2">3:2 (Landscape)</option>
+                        <option value="1:1">1:1 (Square)</option>
+                        <option value="16:9" selected>16:9 (Wide)</option>
+                        <option value="9:16">9:16 (Tall)</option>
+                    </select>
+                </div>
+
+                <div id="flow-controls-panel" class="flow-controls-panel hidden">
+                    <div id="flow-model-group" class="input-group flow-control-block">
+                        <div class="flow-control-head">
+                            <label for="flow-model">Flow Model</label>
+                            <button id="flow-model-refresh-btn" type="button" class="secondary-btn compact-btn">Refresh Models</button>
+                        </div>
+                        <select id="flow-model" class="app-select">
+                            <option value="">Keep Current Flow Model</option>
+                        </select>
+                        <p id="flow-model-caption" class="field-caption">Connect Flow to inspect the model list for this account.</p>
+                    </div>
+
+                    <div class="flow-duo-row">
+                        <div id="flow-aspect-group" class="input-group flow-control-block">
+                            <label for="flow-aspect-ratio">Flow Aspect</label>
+                            <select id="flow-aspect-ratio" class="app-select">
+                                <option value="">Keep Current Flow Aspect</option>
+                            </select>
+                            <p id="flow-aspect-caption" class="field-caption">Refresh Flow settings to load the aspect options for this project.</p>
+                        </div>
+
+                        <div id="flow-count-group" class="input-group flow-control-block">
+                            <label for="flow-version-count">Flow Versions</label>
+                            <select id="flow-version-count" class="app-select">
+                                <option value="">Keep Current Flow Count</option>
+                            </select>
+                            <p id="flow-count-caption" class="field-caption">Refresh Flow settings to load the available version counts for this project.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="primary-btn">
+                    <span class="btn-text">Generate With Grok</span>
+                    <i data-lucide="wand-2" class="icon-right"></i>
+                </button>
+
+                <div id="status-message" class="status-message hidden"></div>
+            </section>
+
+            <section class="panel result-panel">
+                <div class="panel-header">
+                    <i data-lucide="image" class="icon"></i>
+                    <h2>Result</h2>
+                </div>
+
+                <div class="result-container" id="result-container">
+                    <div class="empty-state" id="empty-state">
+                        <i data-lucide="image-plus" class="empty-icon"></i>
+                        <p>Your generated image will appear here.</p>
+                    </div>
+
+                    <div class="loading-state hidden" id="loading-state">
+                        <div class="spinner"></div>
+                        <p id="loading-title">Waiting for Grok to finish rendering...</p>
+                        <span id="loading-subtitle" class="sub-loading">This run can take a few minutes.</span>
+                    </div>
+
+                    <div id="result-meta" class="result-meta hidden">
+                        <p id="result-meta-title" class="result-meta-title">Latest Run</p>
+                        <div id="result-meta-chips" class="result-meta-chips"></div>
+                    </div>
+
+                    <div id="generated-gallery" class="generated-gallery hidden"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Node.js and Playwright</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

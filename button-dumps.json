@@ -1,0 +1,74 @@
+[
+  {
+    "index": 0,
+    "text": "Toggle Sidebar",
+    "aria": null,
+    "class": "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium leading-[normal] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-100 [&_svg]:shrink-0 select-none text-fg-secondary hover:text-fg-primary hover:bg-button-ghost-hover disabled:hover:text-fg-secondary disabled:hover:bg-transparent [&_svg]:hover:text-fg-primary h-10 w-10 rounded-xl group/trigger shrink-0"
+  },
+  {
+    "index": 1,
+    "text": "",
+    "aria": "Options",
+    "class": "items-center justify-center gap-2 whitespace-nowrap text-sm font-medium leading-[normal] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-100 [&_svg]:shrink-0 select-none text-fg-primary hover:bg-button-ghost-hover disabled:hover:bg-transparent border border-transparent h-6 w-6 hidden group-hover/sidebar-menu-item:flex aria-expanded:bg-button-ghost-hover rounded-md"
+  },
+  {
+    "index": 2,
+    "text": "See all",
+    "aria": null,
+    "class": "inline-flex items-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-100 [&_svg]:shrink-0 select-none text-secondary bg-transparent hover:text-primary disabled:hover:text-fg-secondary w-full justify-start px-4 text-xs font-semibold pb-1 mt-1"
+  },
+  {
+    "index": 3,
+    "text": "",
+    "aria": null,
+    "class": "items-center justify-center gap-2 whitespace-nowrap text-sm font-medium leading-[normal] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-100 [&_svg]:shrink-0 select-none text-fg-secondary hover:bg-button-ghost-hover hover:text-fg-primary disabled:hover:bg-transparent border border-transparent rounded-full overflow-hidden h-10 w-10 flex p-1"
+  },
+  {
+    "index": 4,
+    "text": "Upgrade",
+    "aria": null,
+    "class": "inline-flex justify-center whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60 disabled:cursor-not-allowed duration-100 [&_svg]:shrink-0 select-none h-8 gap-1.5 px-3 rounded-full text-sm font-bold items-center transition-all bg-blue-200 text-[#597b9c] border-none hover:brightness-95 hover:text-[#597b9c]"
+  },
+  {
+    "index": 5,
+    "text": "Upload image",
+    "aria": "Upload image",
+    "class": "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium leading-[normal] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-100 [&_svg]:shrink-0 select-none border border-border-l2 text-fg-primary hover:bg-button-ghost-hover disabled:hover:bg-transparent h-10 px-4 py-2 rounded-full"
+  },
+  {
+    "index": 6,
+    "text": "",
+    "aria": "Saved",
+    "class": "shrink-0 mb-1"
+  },
+  {
+    "index": 7,
+    "text": "",
+    "aria": "Attach",
+    "class": "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium leading-[normal] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-100 [&_svg]:shrink-0 select-none disabled:hover:bg-transparent border border-transparent rounded-full overflow-hidden h-10 w-10 p-2 bg-surface-l2 text-secondary hover:text-primary hover:bg-surface-l3 active:bg-surface-l4"
+  },
+  {
+    "index": 8,
+    "text": "",
+    "aria": "Submit",
+    "class": "group flex flex-col justify-center rounded-full focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+  },
+  {
+    "index": 9,
+    "text": "Image",
+    "aria": null,
+    "class": "flex items-center px-2.5 py-1 relative text-xs font-medium transition-all cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none rounded-2xl h-8 text-primary shadow-sm"
+  },
+  {
+    "index": 10,
+    "text": "Video",
+    "aria": null,
+    "class": "flex items-center px-2.5 py-1 relative text-xs font-medium transition-all cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none rounded-2xl h-8 text-secondary/80 hover:text-primary"
+  },
+  {
+    "index": 11,
+    "text": "2:3",
+    "aria": "Aspect Ratio",
+    "class": "flex items-center gap-1.5 px-2.5 text-xs font-medium bg-surface-l2 text-secondary hover:text-primary transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring h-8 rounded-2xl"
+  }
+]
